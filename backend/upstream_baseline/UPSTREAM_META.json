@@ -1,0 +1,103 @@
+{
+  "canonical_eol": "lf",
+  "files": [
+    {
+      "bytes": 1053,
+      "git_blob_sha1": "0a523bece3e50519653c4d7a38399baa487fefa1",
+      "path": "LICENSE",
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+    },
+    {
+      "bytes": 421,
+      "git_blob_sha1": "aed1c8597829c2c7387a6090a73c65c44366a4b9",
+      "path": "parsimonious/__init__.py",
+      "sha256": "4a22538cd9f19dddbda8706d65a17b20cbde30f3866c58f82ab3c4a4c815c7bf"
+    },
+    {
+      "bytes": 4520,
+      "git_blob_sha1": "b9e05bcad68a812fdbbb9c83514804e34e340f60",
+      "path": "parsimonious/exceptions.py",
+      "sha256": "056511a312c45762eaebc85ff50ba2d7cebd6aed5b646fad1278811fd8a9a673"
+    },
+    {
+      "bytes": 16904,
+      "git_blob_sha1": "a1cf40bccb3512c154164821c36c2fc1c131c065",
+      "path": "parsimonious/expressions.py",
+      "sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e"
+    },
+    {
+      "bytes": 20586,
+      "git_blob_sha1": "90c40c08c065fb1c5199d273f99d70732762a0bb",
+      "path": "parsimonious/grammar.py",
+      "sha256": "b4347ac451229975cdb737658cbc2798ea26d14fc59913f575559c8c012bf86c"
+    },
+    {
+      "bytes": 13141,
+      "git_blob_sha1": "7839097323b4daee75793ef8999c6544777ddc5a",
+      "path": "parsimonious/nodes.py",
+      "sha256": "59b256c7088a7512b02c13a025d614daca75ce10d3d69cb33b774d9da21016ba"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "parsimonious/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3188,
+      "git_blob_sha1": "fda920514a29ac090691b999b41683fe8d76617b",
+      "path": "parsimonious/tests/benchmarks.py",
+      "sha256": "8d2c60816fbfaa582dac8e621ecc50c2810f2b47af1d016e667b58d89f622ade"
+    },
+    {
+      "bytes": 1776,
+      "git_blob_sha1": "f6b8632e2d7d60da060aafb096b35095fe271b68",
+      "path": "parsimonious/tests/test_benchmarks.py",
+      "sha256": "4bdee246b69dd3ab9fc7fd9d1bb32ce4f15a87e1092fa216a180c9f3272707f2"
+    },
+    {
+      "bytes": 13988,
+      "git_blob_sha1": "31006e205ca2a7e409c3e99d4c48817dd2115af6",
+      "path": "parsimonious/tests/test_expressions.py",
+      "sha256": "e5f3ec5aa5290d534ace2ce9e8a5b0fa691e02624b2e4b3d55488e014cdaf758"
+    },
+    {
+      "bytes": 26917,
+      "git_blob_sha1": "ba5aa9de07ea6118f7c2e83bd35aeb63af39422b",
+      "path": "parsimonious/tests/test_grammar.py",
+      "sha256": "caaaed472f3e8db4ab90e9a2a2719d67cbad8f695ca737671ee7085a1ff90ee2"
+    },
+    {
+      "bytes": 6513,
+      "git_blob_sha1": "dffa1b36dfef511c11f8a903107daee5bd8e90e6",
+      "path": "parsimonious/tests/test_nodes.py",
+      "sha256": "6bc3219045ee5fb7279237fbef24c7768c3f1e50bca2ab620a1985c2f2bd9a96"
+    },
+    {
+      "bytes": 1150,
+      "git_blob_sha1": "721da69820808c97d1af8b8fcce7c1ea2c0c88c5",
+      "path": "parsimonious/utils.py",
+      "sha256": "0b4c2091893824bec72b10eda0637a9783eee08efc60f575846fadf9449994b6"
+    },
+    {
+      "bytes": 1505,
+      "git_blob_sha1": "a667c286e04343cbc9ad6ceebd3dcc4bc514cdd4",
+      "path": "pyproject.toml",
+      "sha256": "b81a952b86d0bfc9a7436058a051e733a3e2c29fb3988324391d851e6ff905a6"
+    },
+    {
+      "bytes": 25053,
+      "git_blob_sha1": "62a9606ed9d950c94f66d6047895ca6321259f70",
+      "path": "README.rst",
+      "sha256": "741d4407fd91912d874beeb798e06cbec89c563004e98b8a227564592028ed0f"
+    }
+  ],
+  "meta_sha256": "0a9f65beb985ee87ee689686315e4f908e4ae95ffe304baeee0e7a5f6a8b1846",
+  "upstream_commit_date": "2025-11-11T20:17:46-05:00",
+  "upstream_commit_sha": "eb79639859a9697a86c0992a045174a8856b5fb0",
+  "upstream_license": "MIT",
+  "upstream_owner": "erikrose",
+  "upstream_owner_type": "User",
+  "upstream_repo": "https://github.com/erikrose/parsimonious",
+  "upstream_version": "0.11.0"
+}

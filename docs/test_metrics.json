@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-14T04:44:45.520059+00:00",
+  "hardware_profile": "CPU-local Raspberry Pi 4B 4GB target profile",
+  "overall_pass": true,
+  "gates_passed": 10,
+  "gates_total": 10,
+  "provenance": {
+    "upstream_commit_sha": "eb79639859a9697a86c0992a045174a8856b5fb0",
+    "upstream_version": "0.11.0",
+    "sealed_manifest_sha256": "64a1ae0767b30569735df7f7451a9de5b41aa74c031d872f384bf510ade5e846",
+    "sealed_file_count": 1387,
+    "evaluated_source_hashes": {
+      "backend/app/__init__.py": "7523d587a54a7cdada931873e718a25d0a9befbf817c2510ad92fc87da7abda5",
+      "backend/app/config.py": "f3c9055f8597942a5a828e555bf0780d45fbed5a2609e0f7940d31c316d5eeb9",
+      "backend/app/engine.py": "b0ff8dea4f75a9a0506c59aadb3d55d181cb079dd123bc6e79879aae63de29c8",
+      "backend/app/governor.py": "8fc4a270b076d773d985dc8832c8c5718abf50293adab87faaa81dc791e09bad",
+      "backend/app/grammar_validation.py": "1913b657090eae0eedf3bea7967c31ad6113b8e1aafad6048dbcd5bb955d0370",
+      "backend/app/grammars.py": "a38822df50e71d96fdefe1c40e3c4b44d82096bd243195a60ebd97c0e0bf6dc6",
+      "backend/app/main.py": "69c0af02acc682f30d43f1722627ae9c179b11c224607c3a0b0c72cf9cf2c4fc",
+      "backend/app/provenance.py": "7a1d9055b293568597c535320cc1152b4c7372d000b94c63de6bcc5c21baf2a0",
+      "backend/app/schemas.py": "e73b7281a87d9b3c3e6a19b33c0387fd71b9738d98efeceae7cb187702fc9635",
+      "backend/app/security.py": "a027d9705472157e289934a22ba77728eac5aa5bde11e35efd4be233a63ea642",
+      "backend/app/store.py": "9d2b1660dc663769f733753eb26520f77c2029679ac247249e883d3704187990"
+    }
+  },
+  "tier1_external_benchmarks": {
+    "json_test_suite": {
+      "valid_total": 95,
+      "baseline_valid_passed": 95,
+      "hardened_valid_passed": 95,
+      "hardened_valid_recall": 1.0,
+      "invalid_total": 188,
+      "baseline_invalid_rejected": 186,
+      "hardened_invalid_rejected": 188,
+      "hardened_invalid_reject_rate": 1.0,
+      "baseline_crashes": 3,
+      "hardened_crashes": 0,
+      "baseline_p95_ms": 0.106,
+      "hardened_p95_ms": 0.3052,
+      "hardened_p99_ms": 0.5749
+    },
+    "toml_test": {
+      "valid_checked": 120,
+      "valid_parsed": 30,
+      "invalid_checked": 120,
+      "invalid_rejected": 106,
+      "crashes": 0
+    },
+    "bfcl_tool_calls": {
+      "samples_evaluated": 300,
+      "baseline_passed": 300,
+      "hardened_passed": 300,
+      "hardened_pass_rate": 1.0,
+      "hardened_p95_ms": 27.1675,
+      "hardened_p99_ms": 38.0077
+    }
+  },
+  "tier2_adversarial_and_streaming": {
+    "deep_nesting_depth_400": {
+      "baseline_crashed_recursion": true,
+      "hardened_passed": true,
+      "hardened_steps": 6010
+    },
+    "streaming_slm_prefix": {
+      "partial_steps_total": 194,
+      "partial_steps_correct": 194,
+      "partial_accuracy": 1.0,
+      "complete_streams_passed": 3,
+      "invalid_streams_caught": 3
+    },
+    "admission_firewall": {
+      "pickle_cases_blocked": 3,
+      "pickle_cases_total": 3,
+      "rfc8259_invalid_blocked": 4,
+      "rfc8259_invalid_total": 4
+    },
+    "pi_hardware_and_wal": {
+      "thermal_4gb_guard_passed": true,
+      "sqlite_wal_crash_recovery_passed": true
+    }
+  },
+  "tier3_ood_redaction": {
+    "classes_supported": 15,
+    "synthetic_secrets_tested": 15,
+    "exact_full_span_recalls": 15,
+    "recall_rate": 1.0,
+    "benign_decoys_tested": 18,
+    "benign_false_positives": 0,
+    "benign_fpr": 0.0,
+    "large_scan_chars": 82949,
+    "large_scan_ms": 4.2207
+  },
+  "ci_gates": [
+    {
+      "id": "G1_UPSTREAM_IMMUTABILITY",
+      "passed": true,
+      "detail": "checked=15 files, pyc=0"
+    },
+    {
+      "id": "G2_SEALED_PROVENANCE",
+      "passed": true,
+      "detail": "files=1387, manifest_sha256=64a1ae0767b30569"
+    },
+    {
+      "id": "G3_JSONTESTSUITE_VALID_RECALL",
+      "passed": true,
+      "detail": "hardened=95/95 (100.00%), crashes=0"
+    },
+    {
+      "id": "G4_JSONTESTSUITE_INVALID_REJECT",
+      "passed": true,
+      "detail": "hardened=188/188 (100.00%), baseline_crashes=3"
+    },
+    {
+      "id": "G5_BFCL_TOOL_CALL_PASS",
+      "passed": true,
+      "detail": "passed=300/300"
+    },
+    {
+      "id": "G6_DEEP_NESTING_NO_CRASH",
+      "passed": true,
+      "detail": "depth_400 baseline_crashed=True, hardened_passed=True"
+    },
+    {
+      "id": "G7_STREAM_SLM_PREFIX_ACCURACY",
+      "passed": true,
+      "detail": "partial=194/194, complete=3/3, invalid_caught=3/3"
+    },
+    {
+      "id": "G8_ADMISSION_ANTI_PICKLE_RFC8259",
+      "passed": true,
+      "detail": "pickle_blocked=3/3, rfc_blocked=4/4"
+    },
+    {
+      "id": "G9_PI_THERMAL_4GB_AND_WAL",
+      "passed": true,
+      "detail": "thermal_4gb_guard=True, sqlite_wal_full=True"
+    },
+    {
+      "id": "G10_OOD_15CLASS_REDACTION_ZERO_FPR",
+      "passed": true,
+      "detail": "recall=15/15 (100.0%), benign_fpr=0/18 (0.0%)"
+    }
+  ]
+}

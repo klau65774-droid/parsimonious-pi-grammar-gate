@@ -1,0 +1,11 @@
+target-version = "py312"
+line-length = 100
+exclude = ["backend/upstream_baseline", ".venv", "frontend", "data"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S311", "S608"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"benchmarks/**" = ["S101", "S105", "S106"]

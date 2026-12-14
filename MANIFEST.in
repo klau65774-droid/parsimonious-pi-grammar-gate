@@ -1,0 +1,5 @@
+include LICENSE README.md README.zh.md .env.example
+recursive-include backend/app *.py
+recursive-include backend/docs openapi.json
+recursive-include backend/upstream_baseline *.py LICENSE pyproject.toml README.rst UPSTREAM_META.json
+global-exclude *.pyc *.pyo __pycache__

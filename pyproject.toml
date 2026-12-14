@@ -1,0 +1,37 @@
+[project]
+name = "parsimonious-pi-grammar-gate"
+version = "1.0.0"
+description = "Hardened CPU-local PEG grammar gate, constrained LLM tool-call & streaming prefix verifier, and Apple HIG forensic console for Raspberry Pi 4B (4 GB RAM, Cortex-A72) built atop unmodified erikrose/parsimonious."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pydantic>=2.9,<3.0",
+    "regex>=2024.9.11",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
+
+[tool.setuptools.package-data]
+"backend" = ["docs/openapi.json", "upstream_baseline/UPSTREAM_META.json", "upstream_baseline/LICENSE", "upstream_baseline/pyproject.toml", "upstream_baseline/README.rst", "upstream_baseline/parsimonious/*.py", "upstream_baseline/parsimonious/tests/*.py"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+exclude = ["^backend/upstream_baseline/", "^frontend/", "^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["parsimonious.*", "regex"]
+ignore_missing_imports = true

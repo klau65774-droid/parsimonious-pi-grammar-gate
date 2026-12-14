@@ -1,0 +1,1292 @@
+{
+  "components": {
+    "schemas": {
+      "AdmissionResult": {
+        "properties": {
+          "anti_pickle_passed": {
+            "title": "Anti Pickle Passed",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "rfc8259_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rfc8259 Passed"
+          }
+        },
+        "required": [
+          "anti_pickle_passed",
+          "rfc8259_passed",
+          "reasons"
+        ],
+        "title": "AdmissionResult",
+        "type": "object"
+      },
+      "BaselineParseOutcome": {
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "error_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Type"
+          },
+          "executed": {
+            "title": "Executed",
+            "type": "boolean"
+          },
+          "node_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Count"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "CRASHED",
+              "SKIPPED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "executed",
+          "status",
+          "error_type",
+          "error_message",
+          "duration_ms",
+          "node_count"
+        ],
+        "title": "BaselineParseOutcome",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "GrammarCreateRequest": {
+        "properties": {
+          "description": {
+            "maxLength": 400,
+            "minLength": 2,
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 64,
+            "minLength": 2,
+            "pattern": "^[a-z][a-z0-9_]{1,63}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "rules_text": {
+            "maxLength": 32768,
+            "minLength": 3,
+            "title": "Rules Text",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "title",
+          "description",
+          "rules_text"
+        ],
+        "title": "GrammarCreateRequest",
+        "type": "object"
+      },
+      "GrammarListResponse": {
+        "properties": {
+          "grammars": {
+            "items": {
+              "$ref": "#/components/schemas/GrammarRecord"
+            },
+            "title": "Grammars",
+            "type": "array"
+          }
+        },
+        "required": [
+          "grammars"
+        ],
+        "title": "GrammarListResponse",
+        "type": "object"
+      },
+      "GrammarRecord": {
+        "properties": {
+          "category": {
+            "enum": [
+              "builtin",
+              "custom"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "default_rule": {
+            "title": "Default Rule",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rule_count": {
+            "title": "Rule Count",
+            "type": "integer"
+          },
+          "rules_text": {
+            "title": "Rules Text",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "title",
+          "category",
+          "description",
+          "rules_text",
+          "default_rule",
+          "rule_count",
+          "sha256"
+        ],
+        "title": "GrammarRecord",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HardenedParseOutcome": {
+        "properties": {
+          "cache_hits": {
+            "title": "Cache Hits",
+            "type": "integer"
+          },
+          "cache_misses": {
+            "title": "Cache Misses",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "error_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Type"
+          },
+          "max_depth_reached": {
+            "title": "Max Depth Reached",
+            "type": "integer"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "BLOCKED",
+              "BUDGET_EXCEEDED",
+              "THERMAL_SHED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps_used": {
+            "title": "Steps Used",
+            "type": "integer"
+          },
+          "thermal_state": {
+            "enum": [
+              "NORMAL",
+              "THROTTLED",
+              "SHED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "error_type",
+          "error_message",
+          "duration_ms",
+          "steps_used",
+          "max_depth_reached",
+          "node_count",
+          "cache_hits",
+          "cache_misses",
+          "thermal_state"
+        ],
+        "title": "HardenedParseOutcome",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "engine": {
+            "title": "Engine",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "upstream_version": {
+            "title": "Upstream Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "engine",
+          "upstream_version"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ParseCompareRequest": {
+        "properties": {
+          "custom_rules": {
+            "anyOf": [
+              {
+                "maxLength": 32768,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Rules"
+          },
+          "enforce_http_503": {
+            "default": false,
+            "title": "Enforce Http 503",
+            "type": "boolean"
+          },
+          "grammar_name": {
+            "default": "json_tool_call",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Grammar Name",
+            "type": "string"
+          },
+          "max_depth": {
+            "default": 128,
+            "maximum": 1024.0,
+            "minimum": 4.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "max_nodes": {
+            "default": 50000,
+            "maximum": 500000.0,
+            "minimum": 50.0,
+            "title": "Max Nodes",
+            "type": "integer"
+          },
+          "max_steps": {
+            "default": 250000,
+            "maximum": 2000000.0,
+            "minimum": 100.0,
+            "title": "Max Steps",
+            "type": "integer"
+          },
+          "payload": {
+            "maxLength": 262144,
+            "minLength": 0,
+            "title": "Payload",
+            "type": "string"
+          },
+          "redact_secrets": {
+            "default": true,
+            "title": "Redact Secrets",
+            "type": "boolean"
+          },
+          "regex_timeout_s": {
+            "default": 0.05,
+            "maximum": 2.0,
+            "minimum": 0.001,
+            "title": "Regex Timeout S",
+            "type": "number"
+          },
+          "run_baseline": {
+            "default": true,
+            "title": "Run Baseline",
+            "type": "boolean"
+          },
+          "simulated_rss_mb": {
+            "anyOf": [
+              {
+                "maximum": 16384.0,
+                "minimum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulated Rss Mb"
+          },
+          "simulated_temp_c": {
+            "anyOf": [
+              {
+                "maximum": 125.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulated Temp C"
+          },
+          "strict_rfc8259": {
+            "default": true,
+            "title": "Strict Rfc8259",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "title": "ParseCompareRequest",
+        "type": "object"
+      },
+      "ParseCompareResponse": {
+        "properties": {
+          "admission": {
+            "$ref": "#/components/schemas/AdmissionResult"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/BaselineParseOutcome"
+          },
+          "grammar_name": {
+            "title": "Grammar Name",
+            "type": "string"
+          },
+          "hardened": {
+            "$ref": "#/components/schemas/HardenedParseOutcome"
+          },
+          "redaction": {
+            "$ref": "#/components/schemas/RedactionSummary"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "grammar_name",
+          "admission",
+          "redaction",
+          "baseline",
+          "hardened"
+        ],
+        "title": "ParseCompareResponse",
+        "type": "object"
+      },
+      "RedactScanRequest": {
+        "properties": {
+          "check_rfc8259": {
+            "default": false,
+            "title": "Check Rfc8259",
+            "type": "boolean"
+          },
+          "text": {
+            "maxLength": 262144,
+            "minLength": 0,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "RedactScanRequest",
+        "type": "object"
+      },
+      "RedactScanResponse": {
+        "properties": {
+          "admission_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Admission Reasons",
+            "type": "array"
+          },
+          "anti_pickle_passed": {
+            "title": "Anti Pickle Passed",
+            "type": "boolean"
+          },
+          "matched_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matched Classes",
+            "type": "array"
+          },
+          "redacted_count": {
+            "title": "Redacted Count",
+            "type": "integer"
+          },
+          "redacted_text": {
+            "title": "Redacted Text",
+            "type": "string"
+          },
+          "rfc8259_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rfc8259 Passed"
+          },
+          "scan_duration_ms": {
+            "title": "Scan Duration Ms",
+            "type": "number"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/RedactSpan"
+            },
+            "title": "Spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "redacted_text",
+          "redacted_count",
+          "matched_classes",
+          "spans",
+          "anti_pickle_passed",
+          "rfc8259_passed",
+          "admission_reasons",
+          "scan_duration_ms"
+        ],
+        "title": "RedactScanResponse",
+        "type": "object"
+      },
+      "RedactSpan": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rule",
+          "start",
+          "end"
+        ],
+        "title": "RedactSpan",
+        "type": "object"
+      },
+      "RedactionSummary": {
+        "properties": {
+          "matched_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matched Classes",
+            "type": "array"
+          },
+          "redacted_count": {
+            "title": "Redacted Count",
+            "type": "integer"
+          },
+          "redacted_preview": {
+            "title": "Redacted Preview",
+            "type": "string"
+          }
+        },
+        "required": [
+          "redacted_count",
+          "matched_classes",
+          "redacted_preview"
+        ],
+        "title": "RedactionSummary",
+        "type": "object"
+      },
+      "SqliteWalStatus": {
+        "properties": {
+          "audit_events_count": {
+            "title": "Audit Events Count",
+            "type": "integer"
+          },
+          "grammars_count": {
+            "title": "Grammars Count",
+            "type": "integer"
+          },
+          "integrity": {
+            "title": "Integrity",
+            "type": "string"
+          },
+          "journal_mode": {
+            "title": "Journal Mode",
+            "type": "string"
+          },
+          "synchronous": {
+            "title": "Synchronous",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "journal_mode",
+          "synchronous",
+          "integrity",
+          "grammars_count",
+          "audit_events_count"
+        ],
+        "title": "SqliteWalStatus",
+        "type": "object"
+      },
+      "StreamProbeRequest": {
+        "properties": {
+          "chunks": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 512,
+            "minItems": 1,
+            "title": "Chunks",
+            "type": "array"
+          },
+          "custom_rules": {
+            "anyOf": [
+              {
+                "maxLength": 32768,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Rules"
+          },
+          "grammar_name": {
+            "default": "json_tool_call",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Grammar Name",
+            "type": "string"
+          },
+          "max_depth": {
+            "default": 128,
+            "maximum": 1024.0,
+            "minimum": 4.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "max_steps": {
+            "default": 250000,
+            "maximum": 2000000.0,
+            "minimum": 100.0,
+            "title": "Max Steps",
+            "type": "integer"
+          },
+          "redact_secrets": {
+            "default": true,
+            "title": "Redact Secrets",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "chunks"
+        ],
+        "title": "StreamProbeRequest",
+        "type": "object"
+      },
+      "StreamProbeResponse": {
+        "properties": {
+          "final_state": {
+            "enum": [
+              "COMPLETE",
+              "PARTIAL_VALID",
+              "INVALID_SYNTAX",
+              "BUDGET_EXCEEDED"
+            ],
+            "title": "Final State",
+            "type": "string"
+          },
+          "grammar_name": {
+            "title": "Grammar Name",
+            "type": "string"
+          },
+          "redacted_count": {
+            "title": "Redacted Count",
+            "type": "integer"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StreamProbeStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "grammar_name",
+          "final_state",
+          "redacted_count",
+          "steps"
+        ],
+        "title": "StreamProbeResponse",
+        "type": "object"
+      },
+      "StreamProbeStep": {
+        "properties": {
+          "chunk": {
+            "title": "Chunk",
+            "type": "string"
+          },
+          "cumulative_chars": {
+            "title": "Cumulative Chars",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "expected_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Rules",
+            "type": "array"
+          },
+          "furthest_pos": {
+            "title": "Furthest Pos",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "COMPLETE",
+              "PARTIAL_VALID",
+              "INVALID_SYNTAX",
+              "BUDGET_EXCEEDED"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "step_index": {
+            "title": "Step Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "step_index",
+          "chunk",
+          "cumulative_chars",
+          "state",
+          "furthest_pos",
+          "expected_rules",
+          "duration_ms"
+        ],
+        "title": "StreamProbeStep",
+        "type": "object"
+      },
+      "TelemetryResponse": {
+        "properties": {
+          "current_rss_mb": {
+            "title": "Current Rss Mb",
+            "type": "number"
+          },
+          "hardware_target": {
+            "title": "Hardware Target",
+            "type": "string"
+          },
+          "packrat_cache_cap": {
+            "title": "Packrat Cache Cap",
+            "type": "integer"
+          },
+          "ram_cap_mb": {
+            "title": "Ram Cap Mb",
+            "type": "integer"
+          },
+          "rss_budget_mb": {
+            "title": "Rss Budget Mb",
+            "type": "integer"
+          },
+          "sqlite_wal_status": {
+            "$ref": "#/components/schemas/SqliteWalStatus"
+          },
+          "temperature_c": {
+            "title": "Temperature C",
+            "type": "number"
+          },
+          "thermal_state": {
+            "enum": [
+              "NORMAL",
+              "THROTTLED",
+              "SHED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "upstream_baseline_verified": {
+            "title": "Upstream Baseline Verified",
+            "type": "boolean"
+          },
+          "upstream_commit_sha": {
+            "title": "Upstream Commit Sha",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hardware_target",
+          "ram_cap_mb",
+          "rss_budget_mb",
+          "current_rss_mb",
+          "temperature_c",
+          "thermal_state",
+          "packrat_cache_cap",
+          "sqlite_wal_status",
+          "upstream_baseline_verified",
+          "upstream_commit_sha"
+        ],
+        "title": "TelemetryResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Hardened CPU-local PEG grammar gate, constrained LLM tool-call & streaming prefix verifier for Raspberry Pi 4B (4 GB RAM, Cortex-A72 ARM64).",
+    "title": "parsimonious-pi-grammar-gate",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/benchmarks/latest": {
+      "get": {
+        "operationId": "latest_benchmarks_api_v1_benchmarks_latest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Latest Benchmarks Api V1 Benchmarks Latest Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Latest Benchmarks",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/grammars": {
+      "get": {
+        "operationId": "list_grammars_api_v1_grammars_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrammarListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Grammars",
+        "tags": [
+          "grammars"
+        ]
+      },
+      "post": {
+        "operationId": "create_grammar_api_v1_grammars_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrammarCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrammarRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Grammar",
+        "tags": [
+          "grammars"
+        ]
+      }
+    },
+    "/api/v1/parse/compare": {
+      "post": {
+        "operationId": "parse_compare_api_v1_parse_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseCompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParseCompareResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Parse Compare",
+        "tags": [
+          "parse"
+        ]
+      }
+    },
+    "/api/v1/parse/stream-probe": {
+      "post": {
+        "operationId": "parse_stream_probe_api_v1_parse_stream_probe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StreamProbeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamProbeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Parse Stream Probe",
+        "tags": [
+          "parse"
+        ]
+      }
+    },
+    "/api/v1/redact/scan": {
+      "post": {
+        "operationId": "redact_scan_api_v1_redact_scan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedactScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedactScanResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Redact Scan",
+        "tags": [
+          "security"
+        ]
+      }
+    },
+    "/api/v1/system/telemetry": {
+      "get": {
+        "operationId": "system_telemetry_api_v1_system_telemetry_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "simulated_temp_c",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 125.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Simulated Temp C"
+            }
+          },
+          {
+            "in": "query",
+            "name": "simulated_rss_mb",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 16384.0,
+                  "minimum": 1.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Simulated Rss Mb"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "System Telemetry",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  }
+}

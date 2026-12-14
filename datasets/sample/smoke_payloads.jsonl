@@ -1,0 +1,4 @@
+{"id": "smoke-1", "grammar": "json_tool_call", "payload": "{\"tool\": \"read_gpio\", \"args\": {\"pin\": 17}}"}
+{"id": "smoke-2", "grammar": "edge_kv_config", "payload": "ram_cap_mb = 4096\nthermal_shed_c = 80.0\n"}
+{"id": "smoke-3", "grammar": "policy_expr", "payload": "cpu_temp_c < 75.0 && rss_mb <= 512"}
+{"id": "smoke-4", "grammar": "cron_schedule", "payload": "*/5 * * * *"}
